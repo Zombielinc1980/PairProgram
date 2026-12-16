@@ -1,0 +1,6 @@
+@GearKeeper.Api_HostAddress = http://localhost:5265
+
+GET {{GearKeeper.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

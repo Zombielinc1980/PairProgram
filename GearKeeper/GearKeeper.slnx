@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GearKeeper.Api/GearKeeper.Api.csproj" />
+  <Project Path="GearKeeper.Core/GearKeeper.Core.csproj" />
+</Solution>
