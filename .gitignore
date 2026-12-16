@@ -14,3 +14,9 @@ appsettings.Local.json
 # OS files
 .DS_Store
 Thumbs.db
+
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+/.idea
+/Migrations
