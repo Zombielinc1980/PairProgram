@@ -36,6 +36,16 @@
             "related": ".pdb;.xml"
           }
         }
+      },
+      "GearKeeper.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/GearKeeper.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/GearKeeper.Core.dll": {}
+        }
       }
     }
   },
@@ -75,10 +85,16 @@
         "microsoft.openapi.2.12.2.nupkg.sha512",
         "microsoft.openapi.nuspec"
       ]
+    },
+    "GearKeeper.Core/1.0.0": {
+      "type": "project",
+      "path": "../GearKeeper.Core/GearKeeper.Core.csproj",
+      "msbuildProject": "../GearKeeper.Core/GearKeeper.Core.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "GearKeeper.Core >= 1.0.0",
       "Microsoft.AspNetCore.OpenApi >= 10.0.13"
     ]
   },
@@ -88,11 +104,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Api\\GearKeeper.Api.csproj",
+      "projectUniqueName": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Api\\GearKeeper.Api.csproj",
       "projectName": "GearKeeper.Api",
-      "projectPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Api\\GearKeeper.Api.csproj",
+      "projectPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Api\\GearKeeper.Api.csproj",
       "packagesPath": "C:\\Users\\tinke\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Api\\obj\\",
+      "outputPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Api\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\tinke\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -111,7 +127,11 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj": {
+              "projectPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

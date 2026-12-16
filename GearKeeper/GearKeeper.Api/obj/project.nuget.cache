@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "UW5EMer+eC0=",
+  "dgSpecHash": "qPeVdb5/+7s=",
   "success": true,
-  "projectFilePath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Api\\GearKeeper.Api.csproj",
+  "projectFilePath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Api\\GearKeeper.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\tinke\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.13\\microsoft.aspnetcore.openapi.10.0.13.nupkg.sha512",
     "C:\\Users\\tinke\\.nuget\\packages\\microsoft.openapi\\2.12.2\\microsoft.openapi.2.12.2.nupkg.sha512"

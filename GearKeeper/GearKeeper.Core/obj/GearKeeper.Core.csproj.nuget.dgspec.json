@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj": {}
+    "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj": {}
   },
   "projects": {
-    "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj": {
+    "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj",
+        "projectUniqueName": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj",
         "projectName": "GearKeeper.Core",
-        "projectPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj",
+        "projectPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Core\\GearKeeper.Core.csproj",
         "packagesPath": "C:\\Users\\tinke\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\GearKeeper\\GearKeeper.Core\\obj\\",
+        "outputPath": "C:\\Users\\tinke\\Desktop\\Advanced Dotnet\\PairProgram\\PairProgram\\GearKeeper\\GearKeeper.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\tinke\\AppData\\Roaming\\NuGet\\NuGet.Config",
