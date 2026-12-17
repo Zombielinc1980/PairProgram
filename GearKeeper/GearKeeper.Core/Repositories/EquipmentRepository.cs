@@ -6,21 +6,17 @@ namespace GearKeeper.Core.Repositories;
 public sealed class EquipmentRepository(GearKeeperDbContext db) :
 IEquipmentRepository
 {
-    public Task<List<Equipment>> GetAllAsync(CancellationToken
-    cancellationToken) =>
+    public Task<List<Equipment>> GetAllAsync() =>
     db.Equipment.AsNoTracking().OrderBy(item =>
-    item.Id).ToListAsync(cancellationToken);
-    public Task<Equipment?> GetByIdAsync(int id, CancellationToken
-    cancellationToken) =>
-    db.Equipment.FirstOrDefaultAsync(item => item.Id == id,
-    cancellationToken);
-    public async Task AddAsync(Equipment equipment, CancellationToken
-    cancellationToken)
+    item.Id).ToListAsync();
+    public Task<Equipment?> GetByIdAsync(int id) =>
+    db.Equipment.FirstOrDefaultAsync(item => item.Id == id);
+    public async Task AddAsync(Equipment equipment)
     {
     db.Equipment.Add(equipment);
-    await db.SaveChangesAsync(cancellationToken);
+    await db.SaveChangesAsync();
     }
-    public async Task SaveChangesAsync(CancellationToken cancellationToken)
+    public async Task SaveChangesAsync()
     =>
-    await db.SaveChangesAsync(cancellationToken);
+    await db.SaveChangesAsync();
 }
