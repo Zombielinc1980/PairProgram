@@ -1,13 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
-using GearKeeper.Core.Models;
-using GearKeeper.Core.Services;
 using GearKeeper.Core.DTOs;
 using GearKeeper.Core.Interfaces;
 
 namespace GearKeeper.Api.Controllers;
 
 [ApiController]
-[Route("/api/[controller]")]
+[Route("api/equipment")]
 public class GearController(IEquipmentService equipmentService) : ControllerBase
 {
     [HttpGet]
@@ -17,4 +15,24 @@ public class GearController(IEquipmentService equipmentService) : ControllerBase
         return Ok(equipment);
     }
 
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<EquipmentResponse>> GetById(int id)
+    {
+        var item = await equipmentService.GetByIdAsync(id, HttpContext.RequestAborted);
+        return item is null ? NotFound() : Ok(item);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<EquipmentResponse>> Create(CreateEquipmentRequest request)
+    {
+        var item = await equipmentService.CreateAsync(request, HttpContext.RequestAborted);
+        return CreatedAtAction(nameof(GetById), new { id = item.Id }, item);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<EquipmentResponse>> Update(int id, UpdateEquipmentRequest request)
+    {
+        var item = await equipmentService.UpdateAsync(id, request, HttpContext.RequestAborted);
+        return item is null ? NotFound() : Ok(item);
+    }
 }
