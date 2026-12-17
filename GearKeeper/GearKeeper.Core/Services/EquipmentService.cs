@@ -7,57 +7,50 @@ using Microsoft.VisualBasic;
 
 
 // DbContext -> Repository -> Service -> Controller
-
 public class EquipmentService(IEquipmentRepository repository)
 {
-    public async Task<IEnumerable<EquipmentResponse>> AddLoanService(Loan loan)
+    public async Task<IEnumerable<EquipmentResponse>> GetAllAsync()
     {
-        if (loan.Borrower == null || loan.Equipment == null)
-        {
-            return null;
-        }
-        if (loan.CheckedOutAt > loan.DueAt)
-        {
-            return null;
-        }
-        
-        // gotta implement this method
-        var allLoans = GetAllLoansAsync();
-        foreach (var l in allLoans)
-        {
-            if (l.Equipment == loan.Equipment && l.ReturnedAt == null)
-            {
-                return null;
-            }
-        }
-
-        
-    }
-
-    public async Task<IEnumerable<RecordDTO>> GetAllRecordsAsync()
-    {
-        var records = await repository.GetAllAsync();
-        return records.Select(r => new RecordDTO(
-            r.Id, r.Title, r.Artist, r.Genre.ToString(), r.ReleaseYear, r.IsNewArrival
+        var equipment = await repository.GetAllAsync();
+        return equipment.Select(e => new EquipmentResponse(
+            e.Id, e.Name, e.Description, e.Condition
         ));
     }
 
-    public async Task<RecordDTO?> GetRandomRecordAsync()
+    public async Task<EquipmentResponse> GetByIDAsync(int id)
     {
-        var allRecords = await repository.GetAllAsync();
+        var equipment = await repository.GetByIdAsync(id);
+        return new EquipmentResponse(
+            equipment.Id, equipment.Name, equipment.Description, equipment.Condition
+        );
+    }
 
-        if (!allRecords.Any()) return null;
+    public async Task<EquipmentResponse> AddAsync(CreateEquipmentRequest request)
+    {
+        var equipment = new Equipment{
+            Name = request.Name,
+            Description = request.Description,
+            Condition = request.Condition
+        };
 
-        var random = new Random();
-        var randomRecord = allRecords.ElementAt(random.Next(allRecords.Count()));
+        await repository.AddAsync(equipment);
 
-        return new RecordDTO(
-            randomRecord.Id,
-            randomRecord.Title,
-            randomRecord.Artist,
-            randomRecord.Genre.ToString(),
-            randomRecord.ReleaseYear,
-            randomRecord.IsNewArrival
+        return new EquipmentResponse(
+            equipment.Id,equipment.Name, equipment.Description, equipment.Condition
+        );
+    }
+
+    public async Task<EquipmentResponse> UpdateAsync(int id, UpdateEquipmentRequest request)
+    {
+        var equipment = await repository.GetByIdAsync(id);
+        equipment.Name = request.Name;
+        equipment.Description = request.Description;
+        equipment.Condition = request.Condition;
+
+        await repository.SaveChangesAsync();
+
+        return new EquipmentResponse(
+            equipment.Id, equipment.Name, equipment.Description, equipment.Condition
         );
     }
 }
