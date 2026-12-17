@@ -2,21 +2,36 @@ namespace GearKeeper.Core.Services;
 
 using Core.Interfaces;
 using Core.Models;
+using Core.DTOs;
+using Microsoft.VisualBasic;
+
 
 // DbContext -> Repository -> Service -> Controller
 
-public class RecordService(IRecordRepository repository)
+public class EquipmentService(IEquipmentRepository repository)
 {
-    public async Task<IEnumerable<RecordDTO>> GetModernClassicsAsync()
+    public async Task<IEnumerable<EquipmentResponse>> AddLoanService(Loan loan)
     {
-        var allRecords = await repository.GetAllAsync();
+        if (loan.Borrower == null || loan.Equipment == null)
+        {
+            return null;
+        }
+        if (loan.CheckedOutAt > loan.DueAt)
+        {
+            return null;
+        }
+        
+        // gotta implement this method
+        var allLoans = GetAllLoansAsync();
+        foreach (var l in allLoans)
+        {
+            if (l.Equipment == loan.Equipment && l.ReturnedAt == null)
+            {
+                return null;
+            }
+        }
 
-        // "Modern Classic" is a Rock record released after 2000
-        return allRecords
-            .Where(r => r.ReleaseYear > 2000 && (r.Genre == Genre.Rock))
-            .Select(r => new RecordDTO(
-                r.Id, r.Title, r.Artist, r.Genre.ToString(), r.ReleaseYear, r.IsNewArrival
-            ));
+        
     }
 
     public async Task<IEnumerable<RecordDTO>> GetAllRecordsAsync()
