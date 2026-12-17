@@ -20,6 +20,8 @@ public class EquipmentService(IEquipmentRepository repository)
     public async Task<EquipmentResponse> GetByIDAsync(int id)
     {
         var equipment = await repository.GetByIdAsync(id);
+        if (equipment == null) return null;
+        
         return new EquipmentResponse(
             equipment.Id, equipment.Name, equipment.Description, equipment.Condition
         );
@@ -43,6 +45,8 @@ public class EquipmentService(IEquipmentRepository repository)
     public async Task<EquipmentResponse> UpdateAsync(int id, UpdateEquipmentRequest request)
     {
         var equipment = await repository.GetByIdAsync(id);
+        if (equipment == null) return null;
+
         equipment.Name = request.Name;
         equipment.Description = request.Description;
         equipment.Condition = request.Condition;
